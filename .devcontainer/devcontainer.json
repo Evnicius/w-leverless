@@ -1,0 +1,15 @@
+{
+  "name": "w-leverless",
+  "dockerComposeFile": ["../docker-compose.yaml"],
+  "service": "fw",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools"],
+      "settings": {
+        "C_Cpp.default.compileCommands": "/workdir/build/w-leverless/compile_commands.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+name: w-leverless
+
+services:
+ fw:
+   build: .
+   image: w-leverless:ncs-v3.4.3
+   working_dir: /workspace
+   entrypoint: ["bash"]
+   command: ["-c", "sleep infinity"]   
+   environment:
+     ACCEPT_JLINK_LICENSE: "0"
+   volumes:
+     - .:/workspace
+     - build:/workdir/build
+
+volumes:
+  build:
+  
