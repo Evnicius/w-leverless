@@ -9,6 +9,7 @@ services:
    command: ["-c", "sleep infinity"]   
    environment:
      ACCEPT_JLINK_LICENSE: "0"
+     ZEPHYR_BASE: /workdir/ncs/zephyr
    volumes:
      - .:/workspace
      - build:/workdir/build

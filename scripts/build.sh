@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP="${1:-blinky}"
+APP="${1:-w-leverless}"
 BOARD="${BOARD:-nrf52833dk/nrf52833}"
+# use -e flag -e PRISTINE=always
+PRISTINE="${PRISTINE:-auto}"
 
 cd /workdir/ncs
-west build -b "$BOARD" "/workspace/$APP" --build-dir /workdir/build --pristine auto
+west build -b "$BOARD" "/workspace/$APP" --build-dir /workdir/build --pristine "$PRISTINE"
 
 mkdir -p /workspace/out
 for d in "/workdir/build/$APP/zephyr" "/workdir/build/zephyr"; do

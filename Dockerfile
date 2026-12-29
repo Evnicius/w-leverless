@@ -9,5 +9,5 @@ RUN west init -m https://github.com/nrfconnect/sdk-nrf --mr ${NCS_VERSION} \
  && west zephyr-export
 
  # stops git for complaining about folder owned by another user
- RUN git config --global --add safe.direct '*'
+ RUN git config --global --add safe.directory '*'
  RUN touch /jlink/license_processed
