@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Build command:
+# docker compose run --rm fw scripts/build.sh w-leverless
+
 APP="${1:-w-leverless}"
 BOARD="${BOARD:-nrf52833dk/nrf52833}"
-# use -e flag -e PRISTINE=always
+# for pristine build, use -e flag: -e PRISTINE=always
 PRISTINE="${PRISTINE:-auto}"
 
 cd /workdir/ncs
